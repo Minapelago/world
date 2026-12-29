@@ -2,7 +2,7 @@ from copy import deepcopy
 from typing import TYPE_CHECKING
 
 from BaseClasses import Item, Location, ItemClassification, CollectionRule
-from rule_builder.rules import True_, Rule
+from rule_builder.rules import Has, True_, Rule
 from worlds.mina_the_hollower.data.events.events import MirrorsEndSwitches
 from .data.events import all_generator_data, repair_generator_data
 from .data.items.kears import kear_area_lookup
@@ -14,7 +14,7 @@ from .data import ItemData, ItemTypeEnum, ItemFiller
 from .data.items import Kear, SingleKears, AreaKears, base_items, Abilities, BoneUps, GenericBoneUp, all_filler_items, \
     PermanentUpgrades, PlayerUpgrades, upgrade_items, Trinkets, BASE_ITEM_TOTAL, \
     valid_power_types, FilledJug, FillerUpgrades, all_starting_upgrades, Weapons, AstralPlatforms, \
-    restrictive_upgrade_items
+    restrictive_upgrade_items, ShuffledSidearms
 
 from .data.rules.state_rules import sidearm_rules, get_universal_kear_count
 from .options import BoneUpCap, KearRandomization, Goal
@@ -185,6 +185,15 @@ def create_items(world: "MinaTheHollowerWorld"):
     # print(f"total Itempool at start {len(world.itempool)}")
     _remaining = total_location_count - len(world.itempool)
 
+    if world.options.sidearm_shuffle.value:
+        # useful sidearms are added last and start unlocked when the pool is already full.
+        for sidearm in sorted(ShuffledSidearms, key=lambda item: item.classification != ItemClassification.progression):
+            if _remaining > 0 or sidearm.classification == ItemClassification.progression:
+                create_single_item(world, sidearm)
+                _remaining -= 1
+            else:
+                starting_items.append(world.create_item(sidearm.value))
+
     if world.options.bone_up_cap == BoneUpCap.option_perUpgrade:
         for item_type in BoneUps:
             for _ in range(world.options.max_stat_level.value-10):
@@ -250,7 +259,14 @@ def create_events(world: "MinaTheHollowerWorld"):
     plasma_jug_loc.place_locked_item(MinaTheHollowerItem(FilledJug.PLASMA_JUG.value, ItemClassification.useful, FilledJug.PLASMA_JUG.item_id, world.player))
 
     for itemShortcut in sidearm_rules:
-        create_event(world, Regions.OSSEX_CITY_CENTER_MAIN.value, itemShortcut.type.value, rule=itemShortcut.access_rule)
+        rule = itemShortcut.access_rule
+        if world.options.sidearm_shuffle.value:
+            sidearm = ShuffledSidearms[itemShortcut.type.name]
+            # ignore non-progression sidearms
+            if sidearm.classification != ItemClassification.progression:
+                continue
+            rule = rule & Has(sidearm.value)
+        create_event(world, Regions.OSSEX_CITY_CENTER_MAIN.value, itemShortcut.type.value, rule=rule)
         # starting_items.append(Item(item_type.value, item_type.classification, item_type.item_id, world.player))
 
     for data in repair_generator_data:

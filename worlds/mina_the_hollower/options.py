@@ -133,11 +133,11 @@ class KearRandomization(Choice):
     option_areaApItems = 2
     default = 1
 
-class ShuffledSidearms(Toggle):
+class SidearmShuffle(Toggle):
     """
-    Sidearms are shuffled so each type always becomes the same other type
+    Locks each sidearm except the Fishing Rod until its item is obtained.
     """
-    display_name = "Shuffled Sidearms"
+    display_name = "Sidearm Shuffle"
 
 class StartingWeapon(Choice):
     """
@@ -218,6 +218,7 @@ mina_the_hollower_option_groups= [
         AbilityRando,
         KearRandomization,
         RandomizeAstralSwitches,
+        SidearmShuffle,
     ]),
     OptionGroup("Filler Options", [
         TrapPercentage,
@@ -241,9 +242,9 @@ class MinaTheHollowerOptions(PerGameCommonOptions):
 
     kear_rando: KearRandomization
     astral_switches: RandomizeAstralSwitches
+    sidearm_shuffle: SidearmShuffle
     death_link: DeathLink
     merciless_deathlink: MercilessDeathLink
     trap_percent: TrapPercentage
     trap_weights: TrapWeights
-    # shuffled_sidearms: ShuffledSidearms
     # shuffle_enemy_level: ShuffleEnemyLevel

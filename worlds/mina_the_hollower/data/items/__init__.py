@@ -5,13 +5,14 @@ from .game_items import Sidearms, PermanentUpgrades, PlayerUpgrades, Trinkets, B
     FilledJug, FillerUpgrades
 from .kears import Kear, AreaKears, SingleKears
 from .progressives import Weapons, BoneUps, GenericBoneUp, FishingUpgrades, Wallets
+from .sidearms import ShuffledSidearms
 from .traps import Traps
 from .. import ItemData, ItemTypeEnum, ItemFiller, ItemMovement, ItemPower
 
 all_items: list[ItemTypeEnum] = [
     *Abilities,
     *AstralPlatforms,
-    *Sidearms,
+    Sidearms.FISHING_ROD,
     *PermanentUpgrades,
     *PlayerUpgrades,
     *Trinkets,
@@ -28,7 +29,8 @@ all_items: list[ItemTypeEnum] = [
     *FillerUpgrades,
     *FilledJug,
     *Wallets,
-    *Traps
+    *Traps,
+    *ShuffledSidearms
 ]
 
 item_name_to_type = {

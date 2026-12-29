@@ -3,25 +3,26 @@ from .. import ItemTypeEnum
 from ...constants import ITEMS_OFFSET_PROGRESSIVES
 
 
+# "<Sidearm> Access" is the logic event for being able to pick that sidearm up. The items players receive are in sidearms.py.
 class Sidearms(ItemTypeEnum):
-    HOLLOWERS_ROCKS = ("Hollowers Rocks", 28, ItemClassification.progression)
-    GYRO_DAGGER = ("Gyro Dagger", 22, ItemClassification.progression)
-    VOLT_HATCHET = ("Volt Hatchet", 21, ItemClassification.progression)
+    HOLLOWERS_ROCKS = ("Hollowers Rocks Access", 28, ItemClassification.progression)
+    GYRO_DAGGER = ("Gyro Dagger Access", 22, ItemClassification.progression)
+    VOLT_HATCHET = ("Volt Hatchet Access", 21, ItemClassification.progression)
 
-    FOG_THROWER = ("Fog Thrower", 29, ItemClassification.progression)  # burrow
-    DEFLECTOR_PARASOL = ("Deflector Parasol", 33, ItemClassification.progression)  # burrow
-    MIST_JAR = ("Mist Jar", 31, ItemClassification.progression)  # burrow
-    DRIVER_DRILL = ("Driver Drill", 25, ItemClassification.progression)  # burrow
+    FOG_THROWER = ("Fog Thrower Access", 29, ItemClassification.progression)  # burrow
+    DEFLECTOR_PARASOL = ("Deflector Parasol Access", 33, ItemClassification.progression)  # burrow
+    MIST_JAR = ("Mist Jar Access", 31, ItemClassification.progression)  # burrow
+    DRIVER_DRILL = ("Driver Drill Access", 25, ItemClassification.progression)  # burrow
 
-    RECALL_DISC = ("Recall Disc", 23, ItemClassification.progression)
-    DYNAMO_LANTURN = ("Dynamo Lanturn", 24, ItemClassification.progression)
+    RECALL_DISC = ("Recall Disc Access", 23, ItemClassification.progression)
+    DYNAMO_LANTURN = ("Dynamo Lanturn Access", 24, ItemClassification.progression)
 
-    BOUNDING_BOMBS = ("Bounding Bombs", 26, ItemClassification.progression)
-    IRON_STEED = ("Iron Steed", 27, ItemClassification.progression)  # 2 sparks or train ticket and septemburg ticket
+    BOUNDING_BOMBS = ("Bounding Bombs Access", 26, ItemClassification.progression)
+    IRON_STEED = ("Iron Steed Access", 27, ItemClassification.progression)  # 2 sparks or train ticket and septemburg ticket
 
-    BECKONING_COLLAR = ("Beckoning Collar", 30, ItemClassification.progression)
+    BECKONING_COLLAR = ("Beckoning Collar Access", 30, ItemClassification.progression)
 
-    GNAWING_GHOSTS = ("Gnawing Ghosts", 32, ItemClassification.progression)
+    GNAWING_GHOSTS = ("Gnawing Ghosts Access", 32, ItemClassification.progression)
 
     FISHING_ROD = ("Fishing Rod",34, ItemClassification.progression) #103 is gold
     # ANGLERS_RAFT = ("Angler's Raft", 102, ItemClassification.progression)

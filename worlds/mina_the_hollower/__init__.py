@@ -221,6 +221,7 @@ class MinaTheHollowerWorld(MinaTheHollowerBase):
             "starting_weapon": ITEMS_OFFSET_PROGRESSIVES + self.options.starting_weapon.value,
             "mirror_switch_rando": self.options.astral_switches.value,
             "bone_up_cap": self.options.bone_up_cap.value,
+            "sidearm_shuffle": self.options.sidearm_shuffle.value,
         }
 
     @override
@@ -301,9 +302,10 @@ class MinaTheHollowerWorld(MinaTheHollowerBase):
             if any(slot_data.get(slot_key) for slot_key in slot_keys)
         }
         # self.options.entrance_rando.value = slot_data["entrance_rando"]
-        # self.options.shuffled_sidearms.value = slot_data["shuffled_sidearms"]
         # self.options.shuffle_enemy_level.value = slot_data["shuffle_enemy_level"]
         # self.options.shuffled_items.value = slot_data["shuffled_items"]
         self.options.bone_up_cap.value = slot_data["bone_up_cap"]
         self.options.astral_switches.value = slot_data["mirror_switch_rando"]
+        # missing in seeds made before the option existed
+        self.options.sidearm_shuffle.value = slot_data.get("sidearm_shuffle", 0)
         return slot_data
