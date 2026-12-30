@@ -30,6 +30,16 @@ jobs:
           ap-version: '0.6.8'
           python-version: '3.12'
 
+      # Must stay after ap-tests, whose own checkout would restore the original images.
+      - name: Shrink tracker images
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pngquant
+          curl -fsSLo /tmp/oxipng.deb https://github.com/oxipng/oxipng/releases/download/v10.2.1/oxipng_10.2.1-1_amd64.deb
+          sudo dpkg -i /tmp/oxipng.deb
+          find worlds/mina_the_hollower/tracker -name '*.png' -print0 | xargs -0 pngquant --nofs --force --ext .png 256
+          oxipng -o 2 --strip safe -r worlds/mina_the_hollower/tracker
+
       - name: Build APWorld
         run: |
           python -m pip install typing_extensions==4.15.0
